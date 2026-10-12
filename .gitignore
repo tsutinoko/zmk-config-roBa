@@ -1,0 +1,16 @@
+# west workspace(setup.shで再生成される)
+.west/
+zmk/
+zephyr/
+modules/
+bootloader/
+tools/
+
+# ビルド成果物
+build/
+out/
+
+#　macの設定ファイル
+.DS_Store
+.devcontainer/.DS_Store
+scripts/.DS_Store

@@ -1,0 +1,13 @@
+{
+  "name": "ZMK local build",
+  "image": "zmkfirmware/zmk-dev-arm:stable",
+  "postCreateCommand": "bash scripts/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "plorefice.devicetree"
+      ]
+    }
+  }
+}
