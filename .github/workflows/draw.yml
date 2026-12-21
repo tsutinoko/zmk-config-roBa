@@ -6,8 +6,8 @@ on:
   # push:
   #   paths:
   #     - "config/roBa.keymap"
-  #     - "keymap_drawer.config.yaml"
-  #     - "config/roBa.dtsi"
+  #     - "keymap-drawer/config.yaml"
+  #     - "boards/shields/roBa/roBa.dtsi"
 
 jobs:
   draw:
@@ -19,6 +19,6 @@ jobs:
       amend_commit: false
       keymap_patterns: "config/*.keymap"
       json_path: "config"
-      config_path: "keymap_drawer.config.yaml" # config file, ignored if not exists
+      config_path: "keymap-drawer/config.yaml" # config file, ignored if not exists
       output_folder: "keymap-drawer"
       destination: "both"
