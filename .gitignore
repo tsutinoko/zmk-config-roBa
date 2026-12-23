@@ -17,3 +17,4 @@ scripts/.DS_Store
 
 #　個別に除外するファイル
 zmk-pmw3610-driver/
+zmk-inertial-scroll/

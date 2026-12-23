@@ -76,6 +76,24 @@
         };
     };
 
+    inertial_scroll: inertial_scroll {
+        compatible = "zmk,input-processor-inertial-scroll";
+        #input-processor-cells = <0>;
+        start-threshold = <200>;
+    };
+
+    inertial_wheel: inertial_wheel {
+        compatible = "zmk,behavior-inertial-wheel";
+        #binding-cells = <1>;
+        input-device-name = "trackball@0";
+    };
+
+    inertial_scroll_rotate: inertial_scroll_rotate {
+        compatible = "zmk,behavior-sensor-rotate";
+        #sensor-binding-cells = <0>;
+        bindings = <&inertial_wheel 1>, <&inertial_wheel 0>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -87,7 +105,7 @@
 &kp LCTRL  &kp LEFT_SHIFT  &kp LEFT_ALT  &lt_to_layer_0 1 TAB  &lt 2 SPACE  &lt_to_layer_0 3 LANGUAGE_2      &kp LANGUAGE_1     &kp BACKSPACE                             &kp COMMA
             >;
 
-            sensor-bindings = <&inc_dec_kp PG_UP PAGE_DOWN>;
+            sensor-bindings = <&inertial_scroll_rotate>;
         };
 
         SYMBOL {
@@ -107,7 +125,7 @@
 &kp ENTER     &kp EQUAL     &kp NUMBER_0  &trans        &trans        &trans      &trans  &trans                                                          &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
+            sensor-bindings = <&inertial_scroll_rotate>;
         };
 
         FUNCTION {
@@ -146,4 +164,8 @@
             >;
         };
     };
+};
+
+&trackball_listener {
+    input-processors = <&inertial_scroll>;
 };
