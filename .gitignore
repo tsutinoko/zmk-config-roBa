@@ -8,7 +8,7 @@ tools/
 
 # ビルド成果物
 build/
-out/
+firmware/
 
 #　macの設定ファイル
 .DS_Store

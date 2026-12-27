@@ -2,6 +2,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <input/processors.dtsi>
 
 &mt {
     flavor = "balanced";
@@ -79,7 +80,10 @@
     inertial_scroll: inertial_scroll {
         compatible = "zmk,input-processor-inertial-scroll";
         #input-processor-cells = <0>;
-        start-threshold = <200>;
+        start-threshold = <600>;
+        idle-ticks = <3>;
+        decay-permille = <930>;
+        stop-threshold = <30>;
     };
 
     inertial_wheel: inertial_wheel {
@@ -167,5 +171,5 @@
 };
 
 &trackball_listener {
-    input-processors = <&inertial_scroll>;
+    input-processors = <&inertial_scroll>, <&zip_scroll_scaler 1 3>;
 };
